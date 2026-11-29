@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MaliSuGu — Facultés</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #111;
+      color: #f5f5f5;
+      padding: 20px;
+      margin: 0;
+    }
+    .card {
+      background: #1e1e1e;
+      border: 1px solid #333;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .sigle {
+      display: inline-block;
+      background: #2e7d32;
+      color: #fff;
+      font-weight: bold;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+    }
+    .ville {
+      color: #aaa;
+      font-size: 0.9rem;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Liste des facultés</h1>
+  <div id="liste-facultes">Chargement...</div>
+
+  <script type="module">
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+    const SUPABASE_URL = 'https://ymemjzrztparvxxecjnr.supabase.co';
+    const SUPABASE_ANON_KEY = 'VOTRE_CLE_ANON_PUBLIQUE_ICI';
+
+    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const container = document.getElementById('liste-facultes');
+
+    async function chargerFacultes() {
+      const { data, error } = await supabase
+        .from('facultes')
+        .select('id, nom, sigle, ville, description')
+        .order('nom', { ascending: true });
+
+      if (error) {
+        container.innerHTML = `<p>Erreur de chargement : ${error.message}</p>`;
+        console.error(error);
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        container.innerHTML = '<p>Aucune faculté trouvée.</p>';
+        return;
+      }
+
+      container.innerHTML = data
+        .map(
+          (fac) => `
+          <div class="card">
+            <span class="sigle">${fac.sigle ?? ''}</span>
+            <h2>${fac.nom ?? ''}</h2>
+            <p>${fac.description ?? ''}</p>
+            <div class="ville">Ville : ${fac.ville ?? ''}</div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    chargerFacultes();
+  </script>
+</body>
+</html>
