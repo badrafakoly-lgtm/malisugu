@@ -3,41 +3,372 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MaliSuGu — Facultés</title>
+  <title>MaliSuGu — Acheter et vendre en toute simplicité</title>
   <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-      background: #111;
-      color: #f5f5f5;
-      padding: 20px;
+    :root {
+      --bg: #0f1115;
+      --card: #181b22;
+      --card-hover: #1f242e;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #10b981;
+      --accent-dark: #059669;
+      --danger: #ef4444;
+      --border: #262b36;
+    }
+
+    * {
+      box-sizing: border-box;
       margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-    .card {
-      background: #1e1e1e;
-      border: 1px solid #333;
-      border-radius: 12px;
+
+    body {
+      background: var(--bg);
+      color: var(--text);
       padding: 16px;
-      margin-bottom: 12px;
+      padding-bottom: 80px;
     }
-    .sigle {
-      display: inline-block;
-      background: #2e7d32;
-      color: #fff;
-      font-weight: bold;
-      padding: 3px 8px;
-      border-radius: 6px;
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      color: var(--muted);
       font-size: 0.85rem;
     }
-    .ville {
-      color: #aaa;
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 600;
+      cursor: pointer;
       font-size: 0.9rem;
-      margin-top: 6px;
+      transition: 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #06281e;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .rule-banner {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      margin-bottom: 16px;
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .filters {
+        grid-template-columns: 2fr 1fr 1fr;
+      }
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .annonce-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .annonce-card:hover {
+      background: var(--card-hover);
+      border-color: #374151;
+      transform: translateY(-1px);
+    }
+
+    .badge-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .ville {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .titre {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .prix {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #6ee7b7;
+      margin-bottom: 6px;
+    }
+
+    .apercu {
+      color: var(--muted);
+      font-size: 0.86rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .status-msg {
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .error-msg {
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    /* Fenêtre modale (détails ou publication) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 18px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h2 {
+      font-size: 1.15rem;
+    }
+
+    .close-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .contact-link {
+      display: inline-block;
+      text-decoration: none;
+      text-align: center;
+      flex: 1;
     }
   </style>
 </head>
 <body>
-  <h1>Liste des facultés</h1>
-  <div id="liste-facultes">Chargement...</div>
+  <header>
+    <div class="brand">
+      <h1>MaliSuGu</h1>
+      <p>Achetez et vendez facilement — toutes marchandises autorisées</p>
+    </div>
+    <button class="btn btn-primary" id="btn-ouvrir-publier">+ Publier</button>
+  </header>
+
+  <div class="rule-banner">
+    <strong>Règle MaliSuGu :</strong> Toutes les marchandises sont autorisées, <strong>à l'exception stricte de la drogue et de l'alcool</strong>.
+  </div>
+
+  <div class="filters">
+    <input type="search" id="recherche" placeholder="Rechercher un article (téléphone, vêtement, moto...)" />
+    <select id="filtre-categorie">
+      <option value="">Toutes catégories</option>
+      <option value="Électronique">Électronique</option>
+      <option value="Mode">Mode</option>
+      <option value="Maison & Cuisine">Maison & Cuisine</option>
+      <option value="Véhicules">Véhicules</option>
+      <option value="Alimentation">Alimentation</option>
+      <option value="Autres">Autres</option>
+    </select>
+    <input type="text" id="filtre-ville" placeholder="Ville (ex. Bamako, Kayes)" />
+  </div>
+
+  <div id="zone-annonces" class="grid">
+    <div class="status-msg">Chargement des annonces...</div>
+  </div>
+
+  <!-- Modale Détails d'une annonce -->
+  <div class="modal-backdrop" id="modal-detail">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="detail-titre">Titre</h2>
+        <button class="close-btn" id="fermer-detail" aria-label="Fermer">&times;</button>
+      </div>
+      <div class="badge-row">
+        <span class="badge" id="detail-categorie">Catégorie</span>
+        <span class="ville" id="detail-ville">Ville</span>
+      </div>
+      <p class="prix" id="detail-prix">0 FCFA</p>
+      <p id="detail-description" style="line-height: 1.5; margin-bottom: 12px; color: #e5e7eb;"></p>
+      <p style="font-size: 0.85rem; color: var(--muted);" id="detail-telephone"></p>
+      <div class="actions-row" id="detail-actions"></div>
+    </div>
+  </div>
+
+  <!-- Modale Publier une annonce -->
+  <div class="modal-backdrop" id="modal-publier">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Publier une annonce</h2>
+        <button class="close-btn" id="fermer-publier" aria-label="Fermer">&times;</button>
+      </div>
+      <form id="form-annonce">
+        <div class="form-group">
+          <label for="titre">Titre de l'article *</label>
+          <input type="text" id="titre" required placeholder="Ex. Vélo de ville très propre" />
+        </div>
+        <div class="form-group">
+          <label for="prix">Prix (FCFA) *</label>
+          <input type="number" id="prix" required min="0" step="any" placeholder="Ex. 45000" />
+        </div>
+        <div class="form-group">
+          <label for="categorie">Catégorie *</label>
+          <select id="categorie" required>
+            <option value="Électronique">Électronique</option>
+            <option value="Mode">Mode</option>
+            <option value="Maison & Cuisine">Maison & Cuisine</option>
+            <option value="Véhicules">Véhicules</option>
+            <option value="Alimentation">Alimentation</option>
+            <option value="Autres">Autres</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="ville">Ville *</label>
+          <input type="text" id="ville" required placeholder="Ex. Bamako" />
+        </div>
+        <div class="form-group">
+          <label for="telephone">Téléphone / WhatsApp</label>
+          <input type="text" id="telephone" placeholder="Ex. +223 70 00 00 00" />
+        </div>
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea id="description" rows="3" placeholder="État du produit, lieu de remise, détails..."></textarea>
+        </div>
+        <div id="erreur-formulaire" class="error-msg" style="display: none; margin-bottom: 10px;"></div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;" id="btn-soumettre">
+          Publier l'annonce
+        </button>
+      </form>
+    </div>
+  </div>
 
   <script type="module">
     import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
@@ -46,40 +377,209 @@
     const SUPABASE_ANON_KEY = 'sb_publishable_xHGUC_Xz5_iNu-9LWEhHog_onJz2fTW';
 
     const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-    const container = document.getElementById('liste-facultes');
 
-    async function chargerFacultes() {
-      const { data, error } = await supabase
-        .from('facultes')
-        .select('id, nom, sigle, ville, description')
-        .order('nom', { ascending: true });
+    const zoneAnnonces = document.getElementById('zone-annonces');
+    const rechercheInput = document.getElementById('recherche');
+    const categorieSelect = document.getElementById('filtre-categorie');
+    const villeInput = document.getElementById('filtre-ville');
 
-      if (error) {
-        container.innerHTML = `<p>Erreur de chargement : ${error.message}</p>`;
-        console.error(error);
-        return;
-      }
+    const modalDetail = document.getElementById('modal-detail');
+    const modalPublier = document.getElementById('modal-publier');
+    const formAnnonce = document.getElementById('form-annonce');
+    const erreurFormulaire = document.getElementById('erreur-formulaire');
 
-      if (!data || data.length === 0) {
-        container.innerHTML = '<p>Aucune faculté trouvée.</p>';
-        return;
-      }
+    let toutesLesAnnonces = [];
 
-      container.innerHTML = data
-        .map(
-          (fac) => `
-          <div class="card">
-            <span class="sigle">${fac.sigle ?? ''}</span>
-            <h2>${fac.nom ?? ''}</h2>
-            <p>${fac.description ?? ''}</p>
-            <div class="ville">Ville : ${fac.ville ?? ''}</div>
-          </div>
-        `
-        )
-        .join('');
+    // Mots interdits (drogue et alcool)
+    const MOTS_INTERDITS = [
+      'drogue', 'stupéfiant', 'stupefiant', 'cannabis', 'cocaïne', 'cocaine',
+      'héroïne', 'heroine', 'chanvre', 'joint', 'alcool', 'bière', 'biere',
+      'whisky', 'vodka', 'rhum', 'vin', 'champagne', 'liqueur'
+    ];
+
+    function contientProduitInterdit(texte) {
+      const normalise = (texte || '').toLowerCase();
+      return MOTS_INTERDITS.some((mot) => normalise.includes(mot));
     }
 
-    chargerFacultes();
+    function echapperHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formaterPrix(prix, devise = 'FCFA') {
+      const montant = Number(prix || 0).toLocaleString('fr-FR');
+      return `${montant} ${devise}`;
+    }
+
+    function ouvrirDetail(annonce) {
+      document.getElementById('detail-titre').textContent = annonce.titre;
+      document.getElementById('detail-categorie').textContent = annonce.categorie;
+      document.getElementById('detail-ville').textContent = annonce.ville;
+      document.getElementById('detail-prix').textContent = formaterPrix(annonce.prix, annonce.devise);
+      document.getElementById('detail-description').textContent =
+        annonce.description || 'Aucune description fournie.';
+      document.getElementById('detail-telephone').textContent = annonce.telephone
+        ? `Contact : ${annonce.telephone}`
+        : 'Numéro non renseigné';
+
+      const actions = document.getElementById('detail-actions');
+      actions.innerHTML = '';
+
+      if (annonce.telephone) {
+        const chiffres = annonce.telephone.replace(/[^\d]/g, '');
+        if (chiffres) {
+          const lienWa = document.createElement('a');
+          lienWa.href = `https://wa.me/${chiffres}?text=${encodeURIComponent(
+            `Bonjour, je suis intéressé par votre annonce "${annonce.titre}" sur MaliSuGu.`
+          )}`;
+          lienWa.target = '_blank';
+          lienWa.rel = 'noopener noreferrer';
+          lienWa.className = 'btn btn-primary contact-link';
+          lienWa.textContent = 'WhatsApp';
+          actions.appendChild(lienWa);
+
+          const lienAppel = document.createElement('a');
+          lienAppel.href = `tel:+${chiffres}`;
+          lienAppel.className = 'btn btn-secondary contact-link';
+          lienAppel.textContent = 'Appeler';
+          actions.appendChild(lienAppel);
+        }
+      }
+
+      modalDetail.classList.add('open');
+    }
+
+    function afficherAnnonces() {
+      const motCle = rechercheInput.value.trim().toLowerCase();
+      const catChoisie = categorieSelect.value;
+      const villeChoisie = villeInput.value.trim().toLowerCase();
+
+      const filtrees = toutesLesAnnonces.filter((item) => {
+        const matchTexte =
+          !motCle ||
+          (item.titre || '').toLowerCase().includes(motCle) ||
+          (item.description || '').toLowerCase().includes(motCle);
+        const matchCat = !catChoisie || item.categorie === catChoisie;
+        const matchVille = !villeChoisie || (item.ville || '').toLowerCase().includes(villeChoisie);
+        return matchTexte && matchCat && matchVille;
+      });
+
+      if (filtrees.length === 0) {
+        zoneAnnonces.innerHTML = '<div class="status-msg">Aucune annonce ne correspond à votre recherche.</div>';
+        return;
+      }
+
+      zoneAnnonces.innerHTML = '';
+      filtrees.forEach((annonce) => {
+        const carte = document.createElement('article');
+        carte.className = 'annonce-card';
+        carte.innerHTML = `
+          <div class="badge-row">
+            <span class="badge">${echapperHtml(annonce.categorie)}</span>
+            <span class="ville">${echapperHtml(annonce.ville)}</span>
+          </div>
+          <div class="titre">${echapperHtml(annonce.titre)}</div>
+          <div class="prix">${echapperHtml(formaterPrix(annonce.prix, annonce.devise))}</div>
+          <div class="apercu">${echapperHtml(annonce.description || '')}</div>
+        `;
+        carte.addEventListener('click', () => ouvrirDetail(annonce));
+        zoneAnnonces.appendChild(carte);
+      });
+    }
+
+    async function chargerAnnonces() {
+      zoneAnnonces.innerHTML = '<div class="status-msg">Chargement des annonces...</div>';
+      const { data, error } = await supabase
+        .from('annonces')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        zoneAnnonces.innerHTML = `<div class="error-msg">Erreur de chargement : ${echapperHtml(error.message)}</div>`;
+        return;
+      }
+
+      toutesLesAnnonces = data || [];
+      afficherAnnonces();
+    }
+
+    document.getElementById('btn-ouvrir-publier').addEventListener('click', () => {
+      erreurFormulaire.style.display = 'none';
+      modalPublier.classList.add('open');
+    });
+
+    document.getElementById('fermer-publier').addEventListener('click', () => {
+      modalPublier.classList.remove('open');
+    });
+
+    document.getElementById('fermer-detail').addEventListener('click', () => {
+      modalDetail.classList.remove('open');
+    });
+
+    [modalDetail, modalPublier].forEach((backdrop) => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) backdrop.classList.remove('open');
+      });
+    });
+
+    formAnnonce.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      erreurFormulaire.style.display = 'none';
+
+      const titre = document.getElementById('titre').value.trim();
+      const prix = Number(document.getElementById('prix').value);
+      const categorie = document.getElementById('categorie').value;
+      const ville = document.getElementById('ville').value.trim();
+      const telephone = document.getElementById('telephone').value.trim();
+      const description = document.getElementById('description').value.trim();
+
+      if (contientProduitInterdit(`${titre} ${description}`)) {
+        erreurFormulaire.textContent =
+          'Publication refusée : la vente de drogue et d’alcool est strictement interdite sur MaliSuGu.';
+        erreurFormulaire.style.display = 'block';
+        return;
+      }
+
+      const bouton = document.getElementById('btn-soumettre');
+      bouton.disabled = true;
+      bouton.textContent = 'Publication en cours...';
+
+      const { error } = await supabase.from('annonces').insert([
+        {
+          titre,
+          prix,
+          devise: 'FCFA',
+          categorie,
+          ville,
+          telephone: telephone || null,
+          description: description || null,
+          statut: 'publiee'
+        }
+      ]);
+
+      bouton.disabled = false;
+      bouton.textContent = "Publier l'annonce";
+
+      if (error) {
+        erreurFormulaire.textContent = `Erreur lors de la publication : ${error.message}`;
+        erreurFormulaire.style.display = 'block';
+        return;
+      }
+
+      formAnnonce.reset();
+      modalPublier.classList.remove('open');
+      await chargerAnnonces();
+    });
+
+    rechercheInput.addEventListener('input', afficherAnnonces);
+    categorieSelect.addEventListener('change', afficherAnnonces);
+    villeInput.addEventListener('input', afficherAnnonces);
+
+    chargerAnnonces();
   </script>
 </body>
 </html>
