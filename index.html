@@ -604,51 +604,31 @@
     function peutPublierVendeur() {
       const etat = obtenirAbonnement();
       if (etat.statut === 'arrete') {
-        return {
-    autorise: false,
-    raison: "Votre abonnement est arrêté. Ouvrez « Mon abonnement » pour le réactiver ou payer votre mois sur Orange Money.",
-  };
-}
-if (etat.statut === 'essai' || etat.statut === 'actif') {
-  return { autorise: true, raison: '' };
-}
-return {
-  autorise: false,
-  raison: `Votre essai de 10 jours est terminé. Payez ${PRIX_ABONNEMENT_MENSUEL.toLocaleString('fr-FR')} FCFA sur Orange Money (${NUMERO_ORANGE_MONEY}) dans « Mon abonnement » pour continuer à publier.`,
-};
+            return {
+        autorise: false,
+        raison: "Votre abonnement est arrêté. Ouvrez « Mon abonnement » pour le réactiver ou payer votre mois sur Orange Money.",
+      };
+    }
+    if (etat.statut === 'essai' || etat.statut === 'actif') {
+      return { autorise: true, raison: '' };
+    }
+    return {
+      autorise: false,
+      raison: `Votre essai de 10 jours est terminé. Payez ${PRIX_ABONNEMENT_MENSUEL.toLocaleString('fr-FR')} FCFA sur Orange Money (${NUMERO_ORANGE_MONEY}) dans « Mon abonnement » pour continuer à publier.`,
+    };
+  }
 
+  function rafraichirResumeAbonnement() {
+    const etat = obtenirAbonnement();
+    const resume = document.getElementById
+    const maintenant = Date.now();
 
-    function rafraichirResumeAbonnement() {
-      const etat = obtenirAbonnement();
-      const resume = document.getElementById('resume-abonnement');
-      const maintenant = Date.now();
-
-      if (etat.telephoneVendeur) {
-        document.getElementById('numero-vendeur').value = etat.telephoneVendeur;
-      }
-
-      if (etat.statut === 'arrete') {
-        resume.innerHTML = `<strong>Statut :</strong> Arrêté par vous.<br/>Vous ne serez pas relancé pour le mois suivant. Vous pouvez réactiver votre espace à tout moment.`;
-      } else if (etat.statut === 'actif') {
-        const joursRestants = Math.max(1, Math.ceil((etat.finAbonnement - maintenant) / (24 * 60 * 60 * 1000)));
         resume.innerHTML = `<strong>Statut :</strong> Abonnement actif (${joursRestants} jour(s) restant(s)).<br/>Dernière référence : <strong>${esc(etat.derniereRef || 'Validée')}</strong>.`;
       } else if (etat.statut === 'essai') {
         const joursEssai = Math.max(1, Math.ceil((etat.finEssai - maintenant) / (24 * 60 * 60 * 1000)));
         resume.innerHTML = `<strong>Statut :</strong> Essai gratuit de 10 jours en cours (${joursEssai} jour(s) restant(s)).<br/>Après l'essai, le paiement mensuel se fait sur Orange Money.`;
       } else {
-        resume.innerHTML = `<strong>Statut :</strong> Essai de 10 jours expiré.<br/>Envoyez <strong>${PRIX_ABONNEMENT_MENSUEL.toLocaleString('fr-FR')} FCFA</strong> sur Orange Money (<strong>${esc(NUMERO_ORANGE_MONEY)}</strong>) puis indiquez la référence ci-dessous.`;
-      }
-    }
-
-    function configurerManifestPWA() {
-      const canvas = document.createElement('canvas');
-      canvas.width = 512;
-      canvas.height = 512;
-      const ctx = canvas.getContext('2d');
-
-      ctx.fillStyle = '#181b22';
-      ctx.beginPath();
-      ctx.roundRect(0, 0, 512, 512, 110);
+        resume.innerHTML = `<strong>Statut :</strong> Essai de 10 jours expiré.<br/>Envoyez <strong>${PRIX_ABONNEMENT_MENSUEL.toLocaleString('fr-FR')} FCFA</strong> sur Orange Money (
       ctx.fill();
 
       ctx.strokeStyle = '#f59e0b';
