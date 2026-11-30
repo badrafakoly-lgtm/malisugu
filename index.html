@@ -605,19 +605,18 @@
       const etat = obtenirAbonnement();
       if (etat.statut === 'arrete') {
         return {
-          autorise: false,
-          raison: "Votre abonnement est arrêté. Ouvrez « Mon abonnement » pour le réactiver ou payer votre mois sur Orange Money.",⁠
+    autorise: false,
+    raison: "Votre abonnement est arrêté. Ouvrez « Mon abonnement » pour le réactiver ou payer votre mois sur Orange Money.",
+  };
+}
+if (etat.statut === 'essai' || etat.statut === 'actif') {
+  return { autorise: true, raison: '' };
+}
+return {
+  autorise: false,
+  raison: `Votre essai de 10 jours est terminé. Payez ${PRIX_ABONNEMENT_MENSUEL.toLocaleString('fr-FR')} FCFA sur Orange Money (${NUMERO_ORANGE_MONEY}) dans « Mon abonnement » pour continuer à publier.`,
+};
 
-          };
-  }
-      if (etat.statut === 'essai' || etat.statut === 'actif') {
-        return { autorise: true, raison: '' };
-      }
-      return {
-        autorise: false,
-        raison: `Votre essai de 10 jours est terminé. Payez ${PRIX_ABONNEMENT_MENSUEL.toLocaleString('fr-FR')} FCFA sur Orange Money (${NUMERO_ORANGE_MONEY}) dans « Mon abonnement » pour continuer à publier.`
- };
-    }
 
     function rafraichirResumeAbonnement() {
       const etat = obtenirAbonnement();
