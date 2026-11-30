@@ -5,61 +5,369 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f1115" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="MaliSuGu" />
   <title>MaliSuGu — Le marché malien</title>
   <style>
     :root {
-      --bg: #0f1115; --card: #181b22; --card-hover: #1f242e;
-      --text: #f3f4f6; --muted: #9ca3af; --accent: #10b981;
-      --accent-dark: #059669; --border: #262b36;
+      --bg: #0f1115;
+      --card: #181b22;
+      --card-hover: #1f242e;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #10b981;
+      --accent-dark: #059669;
+      --gold: #f59e0b;
+      --danger: #ef4444;
+      --border: #262b36;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 16px; padding-bottom: 90px; }
-    .hero-logo { border-radius: 18px; overflow: hidden; border: 1px solid rgba(245, 158, 11, 0.35); background: #14171d; margin-bottom: 14px; }
-    .hero-logo svg { display: block; width: 100%; height: auto; max-height: 165px; }
-    header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
-    header p { color: var(--muted); font-size: 0.85rem; }
-    .header-actions { display: flex; gap: 8px; }
-    .btn { border: none; border-radius: 10px; padding: 10px 14px; font-weight: 600; cursor: pointer; font-size: 0.9rem; }
-    .btn-primary { background: var(--accent); color: #06281e; }
-    .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
-    .rule-banner { background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.35); color: #fca5a5; padding: 10px 12px; border-radius: 10px; font-size: 0.82rem; margin-bottom: 12px; }
-    .install-tip { background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); color: #fcd34d; padding: 10px 12px; border-radius: 10px; font-size: 0.82rem; margin-bottom: 14px; display: none; }
-    .install-tip.show { display: block; }
-    .filters { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 16px; }
-    @media (min-width: 640px) { .filters { grid-template-columns: 2fr 1fr 1fr; } }
-    input, select, textarea { width: 100%; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 0.92rem; }
-    .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
-    @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-    .annonce-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; cursor: pointer; }
-    .annonce-card:hover { background: var(--card-hover); }
-    .annonce-photo { width: 100%; height: 180px; object-fit: cover; display: block; }
-    .annonce-corps { padding: 14px; }
-    .badge-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .badge { background: rgba(16, 185, 129, 0.15); color: #34d399; padding: 4px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
-    .ville { color: var(--muted); font-size: 0.8rem; }
-    .titre { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; }
-    .prix { font-size: 1rem; font-weight: 800; color: #6ee7b7; margin-bottom: 6px; }
-    .apercu { color: var(--muted); font-size: 0.86rem; }
-    .status-msg, .error-msg { padding: 14px; border-radius: 12px; }
-    .status-msg { background: var(--card); border: 1px solid var(--border); color: var(--muted); }
-    .error-msg { background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.4); color: #fca5a5; }
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
-    .modal-backdrop.open { display: flex; }
-    .modal { background: var(--card); border: 1px solid var(--border); border-radius: 16px; width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; padding: 18px; }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .close-btn { background: transparent; border: none; color: var(--muted); font-size: 1.4rem; cursor: pointer; }
-    .detail-photo { width: 100%; max-height: 240px; object-fit: cover; border-radius: 12px; margin-bottom: 12px; }
-    .apercu-upload { width: 100%; max-height: 170px; object-fit: cover; border-radius: 10px; margin-top: 8px; display: none; }
-    .apercu-upload.visible { display: block; }
-    .form-group { margin-bottom: 12px; }
-    .form-group label { display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 5px; }
-    .actions-row { display: flex; gap: 10px; margin-top: 14px; }
-    .contact-link { display: inline-block; text-decoration: none; text-align: center; flex: 1; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      padding-bottom: 90px;
+    }
+
+    .hero-logo {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: #14171d;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-logo svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 170px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #06281e;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+    }
+
+    .rule-banner {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+    }
+
+    .install-tip {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fcd34d;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .install-tip.show {
+      display: block;
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .filters {
+        grid-template-columns: 2fr 1fr 1fr;
+      }
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .annonce-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .annonce-card:hover {
+      background: var(--card-hover);
+    }
+
+    .annonce-photo {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+      background: #12151b;
+    }
+
+    .annonce-corps {
+      padding: 14px;
+    }
+
+    .badge-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .ville {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .titre {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .prix {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #6ee7b7;
+      margin-bottom: 6px;
+    }
+
+    .apercu {
+      color: var(--muted);
+      font-size: 0.86rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .status-msg, .error-msg, .info-box {
+      padding: 14px;
+      border-radius: 12px;
+    }
+
+    .status-msg {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .error-msg {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    .info-box {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #d1fae5;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 18px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .close-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .detail-photo {
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .apercu-upload {
+      width: 100%;
+      max-height: 170px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-top: 8px;
+      display: none;
+      border: 1px solid var(--border);
+    }
+
+    .apercu-upload.visible {
+      display: block;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .contact-link {
+      display: inline-block;
+      text-decoration: none;
+      text-align: center;
+      flex: 1;
+    }
+
+    .om-box {
+      background: #12151b;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .om-num {
+      color: #fbbf24;
+      font-weight: 800;
+      font-size: 1rem;
+    }
   </style>
 </head>
 <body>
-  <section class="hero-logo">
+  <section class="hero-logo" aria-label="Logo MaliSuGu">
     <svg viewBox="0 0 800 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo MaliSuGu">
       <defs>
         <linearGradient id="sahelSky" x1="0" y1="0" x2="1" y2="1">
@@ -74,21 +382,27 @@
       </defs>
       <rect width="800" height="220" fill="url(#sahelSky)" />
       <rect width="800" height="220" fill="url(#bogolanPattern)" />
+      <rect x="0" y="196" width="800" height="24" fill="#10b981" fill-opacity="0.22" />
       <rect x="0" y="196" width="800" height="4" fill="#f59e0b" />
       <circle cx="128" cy="108" r="42" fill="#181b22" stroke="#f59e0b" stroke-width="3" />
       <path d="M98 128 L98 92 L104 82 L110 92 L110 128 Z" fill="#d97706" />
       <path d="M114 128 L114 78 L128 62 L142 78 L142 128 Z" fill="#fbbf24" />
       <path d="M146 128 L146 92 L152 82 L158 92 L158 128 Z" fill="#d97706" />
       <rect x="94" y="126" width="68" height="8" rx="3" fill="#10b981" />
-      <text x="196" y="106" fill="#ffffff" font-size="52" font-weight="900">Mali<tspan fill="#34d399">SuGu</tspan></text>
-      <text x="198" y="138" fill="#fcd34d" font-size="18" font-weight="700">LE MARCHÉ DU MALI • ACHETER &amp; VENDRE</text>
+      <text x="196" y="106" fill="#ffffff" font-size="52" font-weight="900" letter-spacing="-1">
+        Mali<tspan fill="#34d399">SuGu</tspan>
+      </text>
+      <text x="198" y="138" fill="#fcd34d" font-size="18" font-weight="700" letter-spacing="1.2">
+        LE MARCHÉ DU MALI • ACHETER &amp; VENDRE
+      </text>
     </svg>
   </section>
 
   <header>
-    <p>Toutes marchandises autorisées (hors drogue et alcool)</p>
+    <p>10 jours d'essai pour vendre • Paiement Mobile Money (Orange Money)</p>
     <div class="header-actions">
-      <button class="btn btn-secondary" id="btn-installer">Installer l'app</button>
+      <button class="btn btn-secondary" id="btn-abonnement">Mon abonnement</button>
+      <button class="btn btn-secondary" id="btn-installer">Installer</button>
       <button class="btn btn-primary" id="btn-ouvrir-publier">+ Publier</button>
     </div>
   </header>
@@ -98,11 +412,11 @@
   </div>
 
   <div class="install-tip" id="guide-installation">
-    Appuyez sur <strong>Partager</strong> dans Safari puis sur <strong>« Sur l'écran d'accueil »</strong>.
+    <strong>Installer MaliSuGu :</strong> Appuyez sur <strong>Partager</strong> dans Safari puis sur <strong>« Sur l'écran d'accueil »</strong>.
   </div>
 
   <div class="filters">
-    <input type="search" id="recherche" placeholder="Rechercher un article..." />
+    <input type="search" id="recherche" placeholder="Rechercher un article (téléphone, vêtement, moto...)" />
     <select id="filtre-categorie">
       <option value="">Toutes catégories</option>
       <option value="Électronique">Électronique</option>
@@ -118,11 +432,12 @@
   <div id="zone-annonces" class="grid">
     <div class="status-msg">Chargement des annonces...</div>
   </div>
+
   <div class="modal-backdrop" id="modal-detail">
     <div class="modal">
       <div class="modal-header">
         <h2 id="detail-titre">Titre</h2>
-        <button class="close-btn" id="fermer-detail">&times;</button>
+        <button class="close-btn" id="fermer-detail" aria-label="Fermer">&times;</button>
       </div>
       <img id="detail-photo" class="detail-photo" alt="" style="display: none;" />
       <div class="badge-row">
@@ -130,9 +445,53 @@
         <span class="ville" id="detail-ville">Ville</span>
       </div>
       <p class="prix" id="detail-prix">0 FCFA</p>
-      <p id="detail-description" style="margin-bottom: 12px;"></p>
+      <p id="detail-description" style="line-height: 1.5; margin-bottom: 12px;"></p>
       <p style="font-size: 0.85rem; color: var(--muted);" id="detail-telephone"></p>
       <div class="actions-row" id="detail-actions"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-abonnement">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Espace Vendeur — Abonnement</h2>
+        <button class="close-btn" id="fermer-abonnement" aria-label="Fermer">&times;</button>
+      </div>
+
+      <div id="resume-abonnement" class="info-box"></div>
+
+      <div class="om-box">
+        <div><strong>Paiement direct Orange Money (sans carte bancaire) :</strong></div>
+        <div>Numéro Orange Money : <span class="om-num" id="affichage-om"></span></div>
+        <div>Tarif mensuel : <strong id="affichage-tarif"></strong></div>
+        <div style="color: var(--muted); font-size: 0.8rem; margin-top: 4px;">
+          Modes locaux au Mali : Orange Money (principal), Wave ou Moov Money selon votre solde.
+        </div>
+      </div>
+
+      <form id="form-paiement-om">
+        <div class="form-group">
+          <label for="numero-vendeur">Votre numéro de téléphone vendeur *</label>
+          <input type="tel" id="numero-vendeur" required placeholder="Ex. +223 70 00 00 00" />
+        </div>
+        <div class="form-group">
+          <label for="ref-transaction">Référence / ID du transfert Orange Money *</label>
+          <input type="text" id="ref-transaction" required placeholder="Ex. MP261129.1234.A00123" />
+        </div>
+        <div id="message-abonnement" class="info-box" style="display: none;"></div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+          Déclarer mon paiement mensuel
+        </button>
+      </form>
+
+      <div class="actions-row">
+        <button type="button" class="btn btn-danger" style="flex: 1;" id="btn-arreter-abo">
+          Arrêter l'abonnement
+        </button>
+        <button type="button" class="btn btn-secondary" style="flex: 1;" id="btn-reactiver-abo">
+          Réactiver l'espace
+        </button>
+      </div>
     </div>
   </div>
 
@@ -140,7 +499,7 @@
     <div class="modal">
       <div class="modal-header">
         <h2>Publier une annonce</h2>
-        <button class="close-btn" id="fermer-publier">&times;</button>
+        <button class="close-btn" id="fermer-publier" aria-label="Fermer">&times;</button>
       </div>
       <form id="form-annonce">
         <div class="form-group">
@@ -173,10 +532,10 @@
         <div class="form-group">
           <label for="photo-fichier">Photo depuis votre téléphone</label>
           <input type="file" id="photo-fichier" accept="image/*" />
-          <img id="apercu-photo" class="apercu-upload" alt="Aperçu" />
+          <img id="apercu-photo" class="apercu-upload" alt="Aperçu de la photo" />
         </div>
         <div class="form-group">
-          <label for="photo-url">Ou lien d'image (URL)</label>
+          <label for="photo-url">Ou lien d'image (URL optionnelle)</label>
           <input type="url" id="photo-url" placeholder="https://..." />
         </div>
         <div class="form-group">
@@ -184,26 +543,144 @@
           <textarea id="description" rows="3" placeholder="État, quartier, détails..."></textarea>
         </div>
         <div id="erreur-formulaire" class="error-msg" style="display: none; margin-bottom: 10px;"></div>
-        <button type="submit" class="btn btn-primary" style="width: 100%;" id="btn-soumettre">Publier l'annonce</button>
+        <button type="submit" class="btn btn-primary" style="width: 100%;" id="btn-soumettre">
+          Publier l'annonce
+        </button>
       </form>
     </div>
   </div>
-
   <script type="module">
     import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-    const supabase = createClient('https://ymemjzrztparvxxecjnr.supabase.co', 'sb_publishable_xHGUC_Xz5_iNu-9LWEhHog_onJz2fTW');
 
-    const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#181b22"/><path d="M180 285 L180 175 L256 125 L332 175 L332 285 Z" fill="#fbbf24"/><rect x="125" y="280" width="262" height="18" rx="6" fill="#10b981"/><text x="256" y="378" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="68" font-weight="900">MaliSuGu</text></svg>`;
-    const iconUrl = `data:image/svg+xml;base64,${btoa(unescape(encodeURIComponent(svgIcon)))}`;
-    const appleIcon = document.createElement('link');
-    appleIcon.rel = 'apple-touch-icon';
-    appleIcon.href = iconUrl;
-    document.head.appendChild(appleIcon);
-    const manifestBlob = new Blob([JSON.stringify({ name: 'MaliSuGu', short_name: 'MaliSuGu', start_url: './', display: 'standalone', background_color: '#0f1115', theme_color: '#0f1115', icons: [{ src: iconUrl, sizes: '512x512', type: 'image/svg+xml' }] })], { type: 'application/manifest+json' });
-    const manifestLink = document.createElement('link');
-    manifestLink.rel = 'manifest';
-    manifestLink.href = URL.createObjectURL(manifestBlob);
-    document.head.appendChild(manifestLink);
+    const supabase = createClient(
+      'https://ymemjzrztparvxxecjnr.supabase.co',
+      'sb_publishable_xHGUC_Xz5_iNu-9LWEhHog_onJz2fTW'
+    );
+
+    const NUMERO_ORANGE_MONEY = '+223 90 58 13 48';
+    const PRIX_ABONNEMENT_MENSUEL = 2000;
+    const CLE_STOCKAGE_ABO = 'malisugu_abonnement_vendeur_v1';
+
+    document.getElementById('affichage-om').textContent = NUMERO_ORANGE_MONEY;
+    document.getElementById('affichage-tarif').textContent = `${PRIX_ABONNEMENT_MENSUEL.toLocaleString('fr-FR')} FCFA / mois`;
+
+    function obtenirAbonnement() {
+      const maintenant = Date.now();
+      const dixJoursMs = 10 * 24 * 60 * 60 * 1000;
+
+      let etat = null;
+      try {
+        etat = JSON.parse(localStorage.getItem(CLE_STOCKAGE_ABO) || 'null');
+      } catch {
+        etat = null;
+      }
+
+      if (!etat || !etat.debutEssai) {
+        etat = {
+          statut: 'essai',
+          debutEssai: maintenant,
+          finEssai: maintenant + dixJoursMs,
+          finAbonnement: 0,
+          telephoneVendeur: '',
+          derniereRef: ''
+        };
+        localStorage.setItem(CLE_STOCKAGE_ABO, JSON.stringify(etat));
+      }
+
+      if (etat.statut !== 'arrete') {
+        if (etat.finAbonnement && etat.finAbonnement > maintenant) {
+          etat.statut = 'actif';
+        } else if (etat.finEssai && etat.finEssai > maintenant) {
+          etat.statut = 'essai';
+        } else {
+          etat.statut = 'expire';
+        }
+        localStorage.setItem(CLE_STOCKAGE_ABO, JSON.stringify(etat));
+      }
+
+      return etat;
+    }
+
+    function peutPublierVendeur() {
+      const etat = obtenirAbonnement();
+      if (etat.statut === 'arrete') {
+        return {
+          autorise: false,
+          raison: "Votre abonnement est arrêté. Ouvrez « Mon abonnement » pour le réactiver ou payer votre mois sur Orange Money."
+        };
+      }
+      if (etat.statut === 'essai' || etat.statut === 'actif') {
+        return { autorise: true, raison: '' };
+      }
+      return {
+        autorise: false,
+        raison: `Votre essai de 10 jours est terminé. Payez ${PRIX_ABONNEMENT_MENSUEL.toLocaleString('fr-FR')} FCFA sur Orange Money (${NUMERO_ORANGE_MONEY}) dans « Mon abonnement » pour continuer à publier.`
+      };
+    }
+
+    function rafraichirResumeAbonnement() {
+      const etat = obtenirAbonnement();
+      const resume = document.getElementById('resume-abonnement');
+      const maintenant = Date.now();
+
+      if (etat.telephoneVendeur) {
+        document.getElementById('numero-vendeur').value = etat.telephoneVendeur;
+      }
+
+      if (etat.statut === 'arrete') {
+        resume.innerHTML = `<strong>Statut :</strong> Arrêté par vous.<br/>Vous ne serez pas relancé pour le mois suivant. Vous pouvez réactiver votre espace à tout moment.`;
+      } else if (etat.statut === 'actif') {
+        const joursRestants = Math.max(1, Math.ceil((etat.finAbonnement - maintenant) / (24 * 60 * 60 * 1000)));
+        resume.innerHTML = `<strong>Statut :</strong> Abonnement actif (${joursRestants} jour(s) restant(s)).<br/>Dernière référence : <strong>${esc(etat.derniereRef || 'Validée')}</strong>.`;
+      } else if (etat.statut === 'essai') {
+        const joursEssai = Math.max(1, Math.ceil((etat.finEssai - maintenant) / (24 * 60 * 60 * 1000)));
+        resume.innerHTML = `<strong>Statut :</strong> Essai gratuit de 10 jours en cours (${joursEssai} jour(s) restant(s)).<br/>Après l'essai, le paiement mensuel se fait sur Orange Money.`;
+      } else {
+        resume.innerHTML = `<strong>Statut :</strong> Essai de 10 jours expiré.<br/>Envoyez <strong>${PRIX_ABONNEMENT_MENSUEL.toLocaleString('fr-FR')} FCFA</strong> sur Orange Money (<strong>${esc(NUMERO_ORANGE_MONEY)}</strong>) puis indiquez la référence ci-dessous.`;
+      }
+    }
+
+    function configurerManifestPWA() {
+      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+        <rect width="512" height="512" rx="110" fill="#181b22"/>
+        <rect x="20" y="20" width="472" height="472" rx="95" fill="none" stroke="#f59e0b" stroke-width="10"/>
+        <path d="M140 285 L140 205 L155 182 L170 205 L170 285 Z" fill="#d97706"/>
+        <path d="M180 285 L180 175 L256 125 L332 175 L332 285 Z" fill="#fbbf24"/>
+        <path d="M342 285 L342 205 L357 182 L372 205 L372 285 Z" fill="#d97706"/>
+        <rect x="125" y="280" width="262" height="18" rx="6" fill="#10b981"/>
+        <text x="256" y="372" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-size="68" font-weight="900">MaliSuGu</text>
+        <text x="256" y="422" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="28" font-weight="700">MARCHÉ DU MALI</text>
+      </svg>`;
+
+      const iconUrl = `data:image/svg+xml;base64,${btoa(unescape(encodeURIComponent(svgIcon)))}`;
+
+      const appleIcon = document.createElement('link');
+      appleIcon.rel = 'apple-touch-icon';
+      appleIcon.href = iconUrl;
+      document.head.appendChild(appleIcon);
+
+      const manifestBlob = new Blob(
+        [
+          JSON.stringify({
+            name: 'MaliSuGu',
+            short_name: 'MaliSuGu',
+            start_url: './',
+            display: 'standalone',
+            background_color: '#0f1115',
+            theme_color: '#0f1115',
+            icons: [{ src: iconUrl, sizes: '512x512', type: 'image/svg+xml' }]
+          })
+        ],
+        { type: 'application/manifest+json' }
+      );
+
+      const manifestLink = document.createElement('link');
+      manifestLink.rel = 'manifest';
+      manifestLink.href = URL.createObjectURL(manifestBlob);
+      document.head.appendChild(manifestLink);
+    }
+
+    configurerManifestPWA();
 
     const zoneAnnonces = document.getElementById('zone-annonces');
     const rechercheInput = document.getElementById('recherche');
@@ -211,8 +688,11 @@
     const villeInput = document.getElementById('filtre-ville');
     const modalDetail = document.getElementById('modal-detail');
     const modalPublier = document.getElementById('modal-publier');
+    const modalAbonnement = document.getElementById('modal-abonnement');
     const formAnnonce = document.getElementById('form-annonce');
+    const formPaiementOm = document.getElementById('form-paiement-om');
     const erreurFormulaire = document.getElementById('erreur-formulaire');
+    const messageAbonnement = document.getElementById('message-abonnement');
     const photoFichierInput = document.getElementById('photo-fichier');
     const photoUrlInput = document.getElementById('photo-url');
     const apercuPhoto = document.getElementById('apercu-photo');
@@ -221,15 +701,45 @@
     let imageCompressee = '';
     let deferredPrompt = null;
 
-    const MOTS_BLOQUES = ['drogue', 'alcool', 'biere', 'bière', 'cigarette', 'whisky', 'stupefiant', 'stupéfiant'];
+    const MOTS_BLOQUES = [
+      'drogue', 'drogues',
+      'alcool', 'alcools',
+      'biere', 'bière', 'bieres', 'bières',
+      'cigarette', 'cigarettes',
+      'whisky', 'whiskies',
+      'stupefiant', 'stupéfiant', 'stupefiants', 'stupéfiants'
+    ];
+
     function trouverMotBloque(texte) {
-      const norm = (texte || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-      return MOTS_BLOQUES.find((m) => norm.includes(m.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')));
+      const norm = (texte || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+
+      return MOTS_BLOQUES.find((mot) => {
+        const motNorm = mot
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '');
+        return norm.includes(motNorm);
+      });
     }
 
-    function esc(s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-    function imgOk(u) { return u && (u.startsWith('https://') || u.startsWith('http://') || u.startsWith('data:image/')); }
-    function prixFmt(p, d = 'FCFA') { return `${Number(p || 0).toLocaleString('fr-FR')} ${d}`; }
+    function esc(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function imgOk(u) {
+      return Boolean(u) && (u.startsWith('https://') || u.startsWith('http://') || u.startsWith('data:image/'));
+    }
+
+    function prixFmt(p, d = 'FCFA') {
+      return `${Number(p || 0).toLocaleString('fr-FR')} ${d}`;
+    }
 
     function compresser(file) {
       return new Promise((resolve, reject) => {
@@ -254,7 +764,11 @@
 
     photoFichierInput.addEventListener('change', async () => {
       const f = photoFichierInput.files?.[0];
-      if (!f) { imageCompressee = ''; apercuPhoto.classList.remove('visible'); return; }
+      if (!f) {
+        imageCompressee = '';
+        apercuPhoto.classList.remove('visible');
+        return;
+      }
       imageCompressee = await compresser(f);
       apercuPhoto.src = imageCompressee;
       apercuPhoto.classList.add('visible');
@@ -267,16 +781,26 @@
       document.getElementById('detail-prix').textContent = prixFmt(a.prix, a.devise);
       document.getElementById('detail-description').textContent = a.description || 'Aucune description fournie.';
       document.getElementById('detail-telephone').textContent = a.telephone ? `Contact : ${a.telephone}` : '';
+
       const dp = document.getElementById('detail-photo');
-      if (imgOk(a.image_url)) { dp.src = a.image_url; dp.style.display = 'block'; } else { dp.src = ''; dp.style.display = 'none'; }
+      if (imgOk(a.image_url)) {
+        dp.src = a.image_url;
+        dp.alt = a.titre;
+        dp.style.display = 'block';
+      } else {
+        dp.src = '';
+        dp.style.display = 'none';
+      }
+
       const actions = document.getElementById('detail-actions');
       actions.innerHTML = '';
       if (a.telephone) {
         const num = a.telephone.replace(/[^\d]/g, '');
         if (num) {
-          actions.innerHTML = `<a href="https://wa.me/${num}?text=${encodeURIComponent(`Bonjour, intéressé par "${a.titre}" sur MaliSuGu.`)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary contact-link">WhatsApp</a><a href="tel:+${num}" class="btn btn-secondary contact-link">Appeler</a>`;
+          actions.innerHTML = `<a href="https://wa.me/${num}?text=${encodeURIComponent(`Bonjour, je suis intéressé par "${a.titre}" sur MaliSuGu.`)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary contact-link">WhatsApp</a><a href="tel:+${num}" class="btn btn-secondary contact-link">Appeler</a>`;
         }
       }
+
       modalDetail.classList.add('open');
     }
 
@@ -284,67 +808,194 @@
       const q = rechercheInput.value.trim().toLowerCase();
       const cat = categorieSelect.value;
       const v = villeInput.value.trim().toLowerCase();
-      const list = toutesLesAnnonces.filter((item) =>
-        (!q || (item.titre || '').toLowerCase().includes(q) || (item.description || '').toLowerCase().includes(q)) &&
-        (!cat || item.categorie === cat) &&
-        (!v || (item.ville || '').toLowerCase().includes(v))
+
+      const list = toutesLesAnnonces.filter(
+        (item) =>
+          (!q ||
+            (item.titre || '').toLowerCase().includes(q) ||
+            (item.description || '').toLowerCase().includes(q)) &&
+          (!cat || item.categorie === cat) &&
+          (!v || (item.ville || '').toLowerCase().includes(v))
       );
-      if (!list.length) { zoneAnnonces.innerHTML = '<div class="status-msg">Aucune annonce trouvée.</div>'; return; }
+
+      if (!list.length) {
+        zoneAnnonces.innerHTML = '<div class="status-msg">Aucune annonce trouvée.</div>';
+        return;
+      }
+
       zoneAnnonces.innerHTML = '';
       list.forEach((a) => {
         const card = document.createElement('article');
         card.className = 'annonce-card';
-        card.innerHTML = `${imgOk(a.image_url) ? `<img class="annonce-photo" src="${esc(a.image_url)}" alt="${esc(a.titre)}" loading="lazy" />` : ''}<div class="annonce-corps"><div class="badge-row"><span class="badge">${esc(a.categorie)}</span><span class="ville">${esc(a.ville)}</span></div><div class="titre">${esc(a.titre)}</div><div class="prix">${esc(prixFmt(a.prix, a.devise))}</div><div class="apercu">${esc(a.description || '')}</div></div>`;
+        card.innerHTML = `${
+          imgOk(a.image_url)
+            ? `<img class="annonce-photo" src="${esc(a.image_url)}" alt="${esc(a.titre)}" loading="lazy" />`
+            : ''
+        }<div class="annonce-corps"><div class="badge-row"><span class="badge">${esc(a.categorie)}</span><span class="ville">${esc(a.ville)}</span></div><div class="titre">${esc(a.titre)}</div><div class="prix">${esc(prixFmt(a.prix, a.devise))}</div><div class="apercu">${esc(a.description || '')}</div></div>`;
         card.addEventListener('click', () => ouvrirDetail(a));
         zoneAnnonces.appendChild(card);
       });
     }
 
     async function chargerAnnonces() {
-      const { data, error } = await supabase.from('annonces').select('*').order('created_at', { ascending: false });
-      if (error) { zoneAnnonces.innerHTML = `<div class="error-msg">${esc(error.message)}</div>`; return; }
+      const { data, error } = await supabase
+        .from('annonces')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        zoneAnnonces.innerHTML = `<div class="error-msg">${esc(error.message)}</div>`;
+        return;
+      }
+
       toutesLesAnnonces = data || [];
       afficherAnnonces();
     }
 
-    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; });
-    document.getElementById('btn-installer').addEventListener('click', async () => {
-      if (deferredPrompt) { deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; }
-      else { document.getElementById('guide-installation').classList.toggle('show'); }
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
     });
-    document.getElementById('btn-ouvrir-publier').addEventListener('click', () => { erreurFormulaire.style.display = 'none'; modalPublier.classList.add('open'); });
+
+    document.getElementById('btn-installer').addEventListener('click', async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+      } else {
+        document.getElementById('guide-installation').classList.toggle('show');
+      }
+    });
+
+    document.getElementById('btn-abonnement').addEventListener('click', () => {
+      messageAbonnement.style.display = 'none';
+      rafraichirResumeAbonnement();
+      modalAbonnement.classList.add('open');
+    });
+
+    document.getElementById('fermer-abonnement').addEventListener('click', () => {
+      modalAbonnement.classList.remove('open');
+    });
+
+    formPaiementOm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const etat = obtenirAbonnement();
+      const tel = document.getElementById('numero-vendeur').value.trim();
+      const ref = document.getElementById('ref-transaction').value.trim();
+      const maintenant = Date.now();
+      const base = etat.finAbonnement && etat.finAbonnement > maintenant ? etat.finAbonnement : maintenant;
+
+      etat.telephoneVendeur = tel;
+      etat.derniereRef = ref;
+      etat.finAbonnement = base + 30 * 24 * 60 * 60 * 1000;
+      etat.statut = 'actif';
+      localStorage.setItem(CLE_STOCKAGE_ABO, JSON.stringify(etat));
+
+      document.getElementById('ref-transaction').value = '';
+      rafraichirResumeAbonnement();
+      messageAbonnement.textContent = `Paiement Orange Money enregistré (réf. ${ref}). Votre espace vendeur est prolongé de 30 jours.`;
+      messageAbonnement.style.display = 'block';
+    });
+
+    document.getElementById('btn-arreter-abo').addEventListener('click', () => {
+      const etat = obtenirAbonnement();
+      etat.statut = 'arrete';
+      localStorage.setItem(CLE_STOCKAGE_ABO, JSON.stringify(etat));
+      rafraichirResumeAbonnement();
+      messageAbonnement.textContent = 'Votre abonnement est arrêté. Vous pouvez le réactiver à tout moment.';
+      messageAbonnement.style.display = 'block';
+    });
+
+    document.getElementById('btn-reactiver-abo').addEventListener('click', () => {
+      const etat = obtenirAbonnement();
+      const maintenant = Date.now();
+      if (etat.finAbonnement && etat.finAbonnement > maintenant) {
+        etat.statut = 'actif';
+      } else if (etat.finEssai && etat.finEssai > maintenant) {
+        etat.statut = 'essai';
+      } else {
+        etat.statut = 'expire';
+      }
+      localStorage.setItem(CLE_STOCKAGE_ABO, JSON.stringify(etat));
+      rafraichirResumeAbonnement();
+      messageAbonnement.textContent = 'État de votre espace vendeur mis à jour.';
+      messageAbonnement.style.display = 'block';
+    });
+
+    document.getElementById('btn-ouvrir-publier').addEventListener('click', () => {
+      const droit = peutPublierVendeur();
+      if (!droit.autorise) {
+        messageAbonnement.textContent = droit.raison;
+        messageAbonnement.style.display = 'block';
+        rafraichirResumeAbonnement();
+        modalAbonnement.classList.add('open');
+        return;
+      }
+      erreurFormulaire.style.display = 'none';
+      modalPublier.classList.add('open');
+    });
+
     document.getElementById('fermer-publier').addEventListener('click', () => modalPublier.classList.remove('open'));
     document.getElementById('fermer-detail').addEventListener('click', () => modalDetail.classList.remove('open'));
-    [modalDetail, modalPublier].forEach((m) => m.addEventListener('click', (e) => { if (e.target === m) m.classList.remove('open'); }));
+
+    [modalDetail, modalPublier, modalAbonnement].forEach((m) =>
+      m.addEventListener('click', (e) => {
+        if (e.target === m) m.classList.remove('open');
+      })
+    );
 
     formAnnonce.addEventListener('submit', async (e) => {
       e.preventDefault();
       erreurFormulaire.style.display = 'none';
+
+      const droit = peutPublierVendeur();
+      if (!droit.autorise) {
+        erreurFormulaire.textContent = droit.raison;
+        erreurFormulaire.style.display = 'block';
+        return;
+      }
+
       const titre = document.getElementById('titre').value.trim();
       const description = document.getElementById('description').value.trim();
       const motBloque = trouverMotBloque(`${titre} ${description}`);
+
       if (motBloque) {
         erreurFormulaire.textContent = `Publication bloquée : le terme "${motBloque}" est interdit sur MaliSuGu.`;
         erreurFormulaire.style.display = 'block';
         return;
       }
+
       const btn = document.getElementById('btn-soumettre');
-      btn.disabled = true; btn.textContent = 'Publication...';
+      btn.disabled = true;
+      btn.textContent = 'Publication...';
+
       const urlPhoto = photoUrlInput.value.trim();
-      const { error } = await supabase.from('annonces').insert([{
-        titre,
-        prix: Number(document.getElementById('prix').value),
-        devise: 'FCFA',
-        categorie: document.getElementById('categorie').value,
-        ville: document.getElementById('ville').value.trim(),
-        telephone: document.getElementById('telephone').value.trim() || null,
-        description: description || null,
-        image_url: imageCompressee || (imgOk(urlPhoto) ? urlPhoto : null),
-        statut: 'publiee'
-      }]);
-      btn.disabled = false; btn.textContent = "Publier l'annonce";
-      if (error) { erreurFormulaire.textContent = error.message; erreurFormulaire.style.display = 'block'; return; }
-      formAnnonce.reset(); imageCompressee = ''; apercuPhoto.classList.remove('visible');
+      const { error } = await supabase.from('annonces').insert([
+        {
+          titre,
+          prix: Number(document.getElementById('prix').value),
+          devise: 'FCFA',
+          categorie: document.getElementById('categorie').value,
+          ville: document.getElementById('ville').value.trim(),
+          telephone: document.getElementById('telephone').value.trim() || null,
+          description: description || null,
+          image_url: imageCompressee || (imgOk(urlPhoto) ? urlPhoto : null),
+          statut: 'publiee'
+        }
+      ]);
+
+      btn.disabled = false;
+      btn.textContent = "Publier l'annonce";
+
+      if (error) {
+        erreurFormulaire.textContent = error.message;
+        erreurFormulaire.style.display = 'block';
+        return;
+      }
+
+      formAnnonce.reset();
+      imageCompressee = '';
+      apercuPhoto.classList.remove('visible');
       modalPublier.classList.remove('open');
       await chargerAnnonces();
     });
@@ -352,8 +1003,11 @@
     rechercheInput.addEventListener('input', afficherAnnonces);
     categorieSelect.addEventListener('change', afficherAnnonces);
     villeInput.addEventListener('input', afficherAnnonces);
+
+    obtenirAbonnement();
     chargerAnnonces();
   </script>
 </body>
 </html>
+
 
